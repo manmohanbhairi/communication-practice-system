@@ -111,7 +111,7 @@ Progress totals are derived from saved practice sessions. Weekly activity includ
 
 - Frontend: deploy `frontend` to Vercel with `VITE_API_URL=https://<backend>/api`.
 - Backend: deploy `backend` to Render as a Node service with `npm start`.
-- Set `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_MODEL` and `CLIENT_URL` on the backend. No video-storage service, disk, or credential is required.
+- Set `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_MODEL` and `CLIENT_URL` on the backend. `CLIENT_URL` accepts a comma-separated list of frontend origins. No video-storage service, disk, or credential is required.
 - MongoDB: create a MongoDB Atlas cluster and whitelist the deployment environment.
 
 ## Thunder Client tests

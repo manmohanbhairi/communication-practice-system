@@ -15,7 +15,29 @@ import facultyRoutes from './routes/facultyRoutes.js';
 import classRoutes from './routes/classRoutes.js';
 
 const app = express();
-app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173', credentials: true }));
+const configuredOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+const allowedOrigins = new Set([
+  ...configuredOrigins,
+  'http://localhost:5173',
+  'https://communication-practice-system.vercel.app',
+]);
+
+app.use(cors({
+  origin(origin, callback) {
+    const isLocalOrigin = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin || '');
+    const isVercelPreview = /^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(origin || '');
+    if (!origin || allowedOrigins.has(origin) || isLocalOrigin || isVercelPreview) {
+      callback(null, true);
+      return;
+    }
+    callback(new Error(`Origin ${origin} is not allowed by CORS`));
+  },
+  credentials: true,
+}));
 app.use(express.json({ limit: '1mb' }));
 app.use('/api/auth', rateLimit({ windowMs: 15 * 60 * 1000, limit: 50 }));
 
